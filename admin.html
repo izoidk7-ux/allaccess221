@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - AllAccess 221</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">ALLACCESS <span>221</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Retour au site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div id="loginView" class="auth-box">
+      <p class="eyebrow">Espace admin</p>
+      <h1>Connexion</h1>
+      <p class="muted">Identifiants de démonstration : <strong>admin</strong> / <strong>admin221</strong></p>
+      <form id="loginForm" class="form-card narrow">
+        <label>
+          Nom d'utilisateur
+          <input type="text" id="username" placeholder="admin" required />
+        </label>
+        <label>
+          Mot de passe
+          <input type="password" id="password" placeholder="admin221" required />
+        </label>
+        <button class="btn btn-primary" type="submit">Se connecter</button>
+        <p id="loginError" class="error-text"></p>
+      </form>
+    </div>
+
+    <div id="adminView" class="hidden">
+      <div class="dashboard-head">
+        <div>
+          <p class="eyebrow">Tableau de bord</p>
+          <h1>Gestion des articles et commandes</h1>
+        </div>
+        <div class="cta-row">
+          <button id="logoutBtn" class="btn btn-secondary" type="button">Déconnexion</button>
+        </div>
+      </div>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span>Articles</span>
+          <strong id="statProducts">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Commandes</span>
+          <strong id="statOrders">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Disponibles</span>
+          <strong id="statAvailable">0</strong>
+        </div>
+      </section>
+
+      <section class="admin-grid">
+        <div class="form-card">
+          <h2 id="formTitle">Ajouter un article</h2>
+          <form id="productForm">
+            <input type="hidden" id="productId" />
+            <label>
+              Nom de l'article
+              <input type="text" id="productName" required />
+            </label>
+            <label>
+              Prix
+              <input type="text" id="productPrice" required placeholder="Ex: 20 000 FCFA" />
+            </label>
+            <label>
+              Catégorie
+              <input type="text" id="productCategory" required placeholder="Ex: Service, Formation, Produit" />
+            </label>
+            <label>
+              Description
+              <textarea id="productDescription" rows="4" required></textarea>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" id="productAvailable" checked />
+              Disponible
+            </label>
+            <div class="cta-row">
+              <button class="btn btn-primary" type="submit">Enregistrer</button>
+              <button id="cancelEditBtn" class="btn btn-secondary" type="button">Annuler</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-card">
+          <div class="table-head">
+            <h2>Articles</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nom</th>
+                  <th>Prix</th>
+                  <th>Catégorie</th>
+                  <th>Statut</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="table-card section-top">
+        <div class="table-head">
+          <h2>Commandes reçues</h2>
+          <button id="clearOrdersBtn" class="btn btn-secondary" type="button">Vider</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Client</th>
+                <th>Téléphone</th>
+                <th>Article</th>
+                <th>Qté</th>
+                <th>Détails</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

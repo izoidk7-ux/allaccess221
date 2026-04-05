@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AllAccess 221 - Catalogue & Commandes</title>
+  <meta name="description" content="Site vitrine légal avec catalogue d'articles, panier simple et espace admin de gestion." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">ALLACCESS <span>221</span></a>
+      <nav class="nav-links">
+        <a href="#catalogue">Catalogue</a>
+        <a href="#commande">Commande</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Site légal avec gestion simple</p>
+        <h1>Vendez vos produits ou services autorisés avec un mini espace admin</h1>
+        <p class="lead">Ajoutez vos articles, modifiez les prix, affichez ce qui est disponible et recevez les commandes depuis le site.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#catalogue">Voir les articles</a>
+          <a class="btn btn-secondary" href="admin.html">Ouvrir l'admin</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Inclus dans ce modèle</h3>
+        <ul>
+          <li>Catalogue public</li>
+          <li>Commande depuis le site</li>
+          <li>Tableau de bord admin</li>
+          <li>Ajout / modification / suppression d'articles</li>
+          <li>Historique des commandes</li>
+        </ul>
+        <p class="muted small">Stockage local dans le navigateur. Idéal pour démo, prototype ou petite gestion simple.</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="catalogue" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Catalogue</p>
+          <h2>Articles disponibles</h2>
+        </div>
+        <p class="muted">Les articles affichés ici sont gérés depuis l'espace admin.</p>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section id="commande" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Commande</p>
+          <h2>Passer une commande</h2>
+        </div>
+        <p class="muted">Choisissez un article puis remplissez le formulaire.</p>
+      </div>
+
+      <form id="orderForm" class="form-card">
+        <div class="form-grid">
+          <label>
+            Nom complet
+            <input type="text" id="customerName" required placeholder="Votre nom" />
+          </label>
+          <label>
+            Téléphone
+            <input type="tel" id="customerPhone" required placeholder="Votre téléphone" />
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Article
+            <select id="productSelect" required></select>
+          </label>
+          <label>
+            Quantité
+            <input type="number" id="quantity" min="1" value="1" required />
+          </label>
+        </div>
+
+        <label>
+          Détails
+          <textarea id="orderDetails" rows="4" placeholder="Précisez votre besoin..."></textarea>
+        </label>
+
+        <div class="cta-row">
+          <button class="btn btn-primary" type="submit">Enregistrer la commande</button>
+        </div>
+        <p id="orderMessage" class="success-text"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>© 2026 AllAccess 221</p>
+      <p>Modèle légal avec admin</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
